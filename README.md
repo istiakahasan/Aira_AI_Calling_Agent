@@ -1,6 +1,5 @@
 # Aira AI Calling Agent
 
-
 An AI voice and chat assistant for **upay** (a Bangladeshi mobile financial service app). It places **outbound phone calls** over a SIP trunk and talks to the person in natural Bengali, English, Spanish or Portuguese. Its subject is the **MTB Islamic DPS** savings scheme. The same "brain" also powers a text chat and a browser voice chat. An admin panel handles dialing, call history, summaries and usage and cost reports.
 
 > Quick summary: **Asterisk** (the phone system) dials the customer → audio goes over **AudioSocket** to a Python **SIP bridge** → the bridge streams it to **Google Gemini Live** (speech-to-speech) → the reply goes back to the phone. After the call, a cheap text model summarizes it and saves the outcome, to-dos and cost.
@@ -159,7 +158,7 @@ your system / admin panel ──POST /call──▶ sip-bridge (:8093)
 
 The AI's rules (see `PHONE_PROMPT` in `sipbridge/session.py`): it says it is a virtual assistant, answers in one short sentence, never invents a profit rate, never asks for a PIN/OTP/password, and routes anything it cannot answer to customer service with a noted follow-up.
 
-See [`SIP_CALL_API.md`](SIP_CALL_API.md) for the full call-API contract.
+See [`SIP_CALL_API.md`](pabx-agent/SIP_CALL_API.md) for the full call-API contract.
 
 ---
 
@@ -452,6 +451,6 @@ Voice AI is billed by audio and tokens, so the code is built to avoid waste:
 
 ## 17. Related documents
 
-- [`SIP_CALL_API.md`](SIP_CALL_API.md): full outbound call API and tuning variables
-- [`api.md`](api.md): chat API contract
-- [`architecture_api_costs.md`](architecture_api_costs.md): where each external API is billed
+- [`SIP_CALL_API.md`](pabx-agent/SIP_CALL_API.md): full outbound call API and tuning variables
+- [`api.md`](pabx-agent/api.md): chat API contract
+- [`architecture_api_costs.md`](pabx-agent/architecture_api_costs.md): where each external API is billed
